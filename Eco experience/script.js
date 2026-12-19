@@ -1,8 +1,5 @@
 "use strict";
-
-/* ==========================================
-   1. HELPER FUNCTIONS
-========================================== */
+]
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
@@ -13,10 +10,6 @@ const random = (min, max) =>
 const clamp = (value, min, max) =>
     Math.max(min, Math.min(max, value));
 
-
-/* ==========================================
-   2. MOBILE MENU
-========================================== */
 
 const menuToggle = $("#menuToggle");
 const mainNav = $("#mainNav");
@@ -41,9 +34,6 @@ if (menuToggle && mainNav) {
 }
 
 
-/* ==========================================
-   3. BACK TO TOP
-========================================== */
 
 const backToTop = $("#backToTop");
 
@@ -61,9 +51,6 @@ if (backToTop) {
 }
 
 
-/* ==========================================
-   4. FOOTER
-========================================== */
 
 const footerYear = $("#footerYear");
 
@@ -72,9 +59,6 @@ if (footerYear) {
 }
 
 
-/* ==========================================
-   5. SATELLITE TIMELINE
-========================================== */
 
 const satelliteImage = $("#satelliteImage");
 const satelliteYear = $("#satelliteYear");
@@ -159,9 +143,7 @@ $$(".year-tab").forEach(button => {
 changeSatelliteYear("1973");
 
 
-/* ==========================================
-   6. ECO MISSIONS
-========================================== */
+
 
 const missions = [
     {
@@ -348,10 +330,6 @@ if (nextMission) {
 if (missionOptions) showMission();
 
 
-/* ==========================================
-   7. QUIZ QUESTIONS
-========================================== */
-
 const quizQuestions = [
     {
         question: "Orol dengizi qaysi ikki davlat hududlari oralig‘ida joylashgan?",
@@ -446,9 +424,7 @@ const quizQuestions = [
 ];
 
 
-/* ==========================================
-   8. CONFETTI EFFECT
-========================================== */
+
 
 const confettiCanvas = $("#confettiCanvas");
 const confettiCtx = confettiCanvas
@@ -548,11 +524,6 @@ function launchConfetti() {
 
     confettiAnimation = requestAnimationFrame(animate);
 }
-
-
-/* ==========================================
-   9. QUIZ LOGIC
-========================================== */
 
 let quizIndex = 0;
 let quizScore = 0;
@@ -717,10 +688,6 @@ if (quizNext && quizArea) {
     });
 }
 
-/* ==========================================
-   10. ARAL RUNNER — NEW GAME ENGINE
-========================================== */
-
 const canvas = $("#gameCanvas");
 const ctx = canvas ? canvas.getContext("2d") : null;
 
@@ -780,11 +747,6 @@ let shieldTimer = 0;
 let combo = 0;
 let comboTimer = 0;
 
-
-/* ==========================================
-   11. PLAYER
-========================================== */
-
 const player = {
     x: 125,
     y: GROUND_Y - 55,
@@ -800,9 +762,6 @@ const GRAVITY = 0.72;
 const JUMP_POWER = -15;
 
 
-/* ==========================================
-   12. GAME INTERFACE
-========================================== */
 
 function updateGameStats() {
     if (seedCountElement) {
@@ -863,9 +822,6 @@ function updateGameLevel() {
 }
 
 
-/* ==========================================
-   13. RESET GAME
-========================================== */
 
 function resetGame() {
     score = 0;
@@ -904,9 +860,6 @@ function resetGame() {
 }
 
 
-/* ==========================================
-   14. SPAWN OBSTACLES
-========================================== */
 
 function spawnObstacle() {
     const chance = Math.random();
@@ -945,9 +898,6 @@ function spawnObstacle() {
 }
 
 
-/* ==========================================
-   15. SPAWN COLLECTIBLES
-========================================== */
 
 function spawnCollectible() {
     const chance = Math.random();
@@ -976,10 +926,6 @@ function spawnCollectible() {
     });
 }
 
-
-/* ==========================================
-   16. DRAW BACKGROUND
-========================================== */
 
 function drawBackground() {
     // Sky gradient
@@ -1160,9 +1106,6 @@ function drawPlayer() {
 }
 
 
-/* ==========================================
-   18. DRAW OBSTACLES
-========================================== */
 
 function drawObstacles() {
     obstacles.forEach(obstacle => {
@@ -1272,9 +1215,6 @@ function drawObstacles() {
 }
 
 
-/* ==========================================
-   19. DRAW COLLECTIBLES
-========================================== */
 
 function drawCollectibles() {
     collectibles.forEach(item => {
@@ -1331,11 +1271,6 @@ function drawCollectibles() {
     ctx.textBaseline = "alphabetic";
 }
 
-
-/* ==========================================
-   20. PARTICLES
-========================================== */
-
 function createParticles(x, y, color) {
     for (let i = 0; i < 14; i++) {
         particles.push({
@@ -1388,10 +1323,6 @@ function drawParticles() {
     ctx.globalAlpha = 1;
 }
 
-
-/* ==========================================
-   21. GAME HUD
-========================================== */
 
 function drawLives() {
     ctx.font = "23px Arial";
@@ -1462,10 +1393,6 @@ function drawGame() {
 }
 
 
-/* ==========================================
-   22. COLLISION SYSTEM
-========================================== */
-
 function isColliding(a, b) {
     return (
         a.x < b.x + b.width &&
@@ -1523,9 +1450,6 @@ function loseLife() {
 }
 
 
-/* ==========================================
-   23. PLAYER MOVEMENT
-========================================== */
 
 function updatePlayer(delta) {
     player.velocityY += GRAVITY * delta;
@@ -1548,10 +1472,6 @@ function jump() {
 }
 
 
-/* ==========================================
-   24. UPDATE OBSTACLES
-========================================== */
-
 function updateObstacles(delta) {
     obstacles.forEach(obstacle => {
         obstacle.x -= speed * delta;
@@ -1568,10 +1488,6 @@ function updateObstacles(delta) {
     );
 }
 
-
-/* ==========================================
-   25. UPDATE COLLECTIBLES
-========================================== */
 
 function updateCollectibles(delta) {
     collectibles.forEach(item => {
@@ -1672,11 +1588,6 @@ function updateCollectibles(delta) {
     );
 }
 
-
-/* ==========================================
-   26. DUST STORM
-========================================== */
-
 function updateStorm(delta) {
     const frameTime = delta * 16.67;
 
@@ -1708,9 +1619,6 @@ function updateStorm(delta) {
 }
 
 
-/* ==========================================
-   27. SPAWNING SYSTEM
-========================================== */
 
 function updateSpawning(delta) {
     // delta is measured in frames.
@@ -1738,11 +1646,6 @@ function updateSpawning(delta) {
         collectibleTimer = 0;
     }
 }
-
-
-/* ==========================================
-   28. PLANT SAXAUL
-========================================== */
 
 function plantTree() {
     if (!gameRunning) return;
@@ -1791,11 +1694,6 @@ function plantTree() {
         launchConfetti();
     }
 }
-
-
-/* ==========================================
-   29. GAME OVER
-========================================== */
 
 function endGame(message) {
     gameRunning = false;
@@ -1848,11 +1746,6 @@ function endGame(message) {
 
     showGameMessage(message);
 }
-
-
-/* ==========================================
-   30. MAIN GAME LOOP
-========================================== */
 
 function gameLoop(timestamp) {
     if (!gameRunning) return;
