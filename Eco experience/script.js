@@ -10,7 +10,6 @@ const random = (min, max) =>
 const clamp = (value, min, max) =>
     Math.max(min, Math.min(max, value));
 
-
 const menuToggle = $("#menuToggle");
 const mainNav = $("#mainNav");
 
